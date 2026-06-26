@@ -1,53 +1,64 @@
-# New Project Template
+<div align="center">
 
-This repository contains a template that can be used to seed a repository for a
-new Google open source project.
+  # Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models</br>to Fisheye Lenses for Active Domain Adaptation
 
-See [go/releasing](http://go/releasing) (available externally at
-https://opensource.google/documentation/reference/releasing) for more information about
-releasing a new Google open source project.
+</div>
 
-This template uses the Apache license, as is Google's default.  See the
-documentation for instructions on using alternate license.
+## Overview
 
-## How to use this template
+- [ ] Write overview.
 
-1. Clone it from GitHub.
-    * There is no reason to fork it.
-1. Create a new local repository and copy the files from this repo into it.
-1. Modify README.md and docs/contributing.md to represent your project, not the
-   template project.
-1. Develop your new project!
+## Paper
 
-``` shell
-git clone https://github.com/google/new-project
-mkdir my-new-thing
-cd my-new-thing
-git init
-cp -r ../new-project/* ../new-project/.github .
-git add *
-git commit -a -m 'Boilerplate for new Google open source project'
+Official implementation of 
+
+<b>Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses</b> 
+<br/>
+[Ruxiao Duan](https://scholar.google.com/citations?hl=en&user=QHxJoWEAAAAJ)<sup>1,2</sup>,
+[Erin Hong](https://scholar.google.com/citations?user=WgLBXmQAAAAJ)<sup>2</sup>,
+[Dongxu Zhao](https://scholar.google.com/citations?user=Mq62ylYAAAAJ)<sup>2</sup>,
+[Eric Turner](https://scholar.google.com/citations?user=fQjTKnYAAAAJ)<sup>2</sup>,
+[Alex Wong](https://scholar.google.com/citations?user=K9_XuM8AAAAJ)<sup>1</sup>,
+[Yunwen Zhou](https://scholar.google.com/citations?user=y6lWwh4AAAAJ)<sup>2</sup>
+<br/>
+<sup>1</sup>Yale University,
+<sup>2</sup>Google
+
+[paper](https://arxiv.org/abs/2603.28896)
+| [code](https://github.com/android-xr/fisheye3r)
+
+## Datasets
+- [Office-Home](https://www.hemanthdv.org/officeHomeDataset.html)
+- [Visda-2017](http://ai.bu.edu/visda-2017)
+
+## Main Files
+- [src/config.py](src/config.py): parameter configurations.
+- [src/data.py](src/data.py): data preprocessing and loading.
+- [src/loss.py](src/loss.py): loss functions.
+- [src/model.py](src/model.py): model architecture.
+- [src/sampling.py](src/sampling.py): uncertainty and certainty sampling strategies.
+- [src/train.py](src/train.py): model training.
+- [src/transforms.py](src/transforms.py): image transformations.
+- [src/uncertainty.py](src/uncertainty.py): uncertainty quantification.
+- [src/utils.py](src/utils.py): utility functions.
+
+## Getting Started
+
+TODO
+
+## Citation
+
+```
+@article{duan2026fisheye3r,
+  title={Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses},
+  author={Duan, Ruxiao and Hong, Erin and Zhao, Dongxu and Turner, Eric and Wong, Alex and Zhou, Yunwen},
+  jounal={arXiv preprint arXiv:2603.28896},
+  year={2026},
+  eprint={2603.28896},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  doi={10.48550/arXiv.2603.28896},
+  url={https://arxiv.org/abs/2603.28896}
+}
 ```
 
-## Source Code Headers
-
-Every file containing source code must include copyright and license
-information. This includes any JS/CSS files that you might be serving out to
-browsers. (This is to help well-intentioned people avoid accidental copying that
-doesn't comply with the license.)
-
-Apache header:
-
-    Copyright 2024 Google LLC
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-        https://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
