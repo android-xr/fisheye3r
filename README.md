@@ -1,6 +1,6 @@
 <div align="center">
 
-  # Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models</br>to Fisheye Lenses for Active Domain Adaptation
+  # Fisheye3R: Adapting Unified 3D Feed-Forward</br>Foundation Modelsto Fisheye Lenses</br>for Active Domain Adaptation
 
 </div>
 
