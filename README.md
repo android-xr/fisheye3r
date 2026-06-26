@@ -28,23 +28,11 @@ Official implementation of
 | [code](https://github.com/android-xr/fisheye3r)
 
 ## Datasets
-- [Office-Home](https://www.hemanthdv.org/officeHomeDataset.html)
-- [Visda-2017](http://ai.bu.edu/visda-2017)
+- [ ] Fill out datasets.
 
 ## Main Files
-- [src/config.py](src/config.py): parameter configurations.
-- [src/data.py](src/data.py): data preprocessing and loading.
-- [src/loss.py](src/loss.py): loss functions.
-- [src/model.py](src/model.py): model architecture.
-- [src/sampling.py](src/sampling.py): uncertainty and certainty sampling strategies.
-- [src/train.py](src/train.py): model training.
-- [src/transforms.py](src/transforms.py): image transformations.
-- [src/uncertainty.py](src/uncertainty.py): uncertainty quantification.
-- [src/utils.py](src/utils.py): utility functions.
 
-## Getting Started
-
-TODO
+- [ ] Fill out main files.
 
 ## Citation
 
