@@ -4,15 +4,11 @@
 
 </div>
 
-## Overview
-
-- [ ] Write overview.
-
 ## Paper
 
 Official implementation of 
 
-<b>Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses</b> 
+<b>Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses</b>
 <br/>
 [Ruxiao Duan](https://scholar.google.com/citations?hl=en&user=QHxJoWEAAAAJ)<sup>1,2</sup>,
 [Erin Hong](https://scholar.google.com/citations?user=WgLBXmQAAAAJ)<sup>2</sup>,
@@ -27,12 +23,13 @@ Official implementation of
 [paper](https://arxiv.org/abs/2603.28896)
 | [code](https://github.com/android-xr/fisheye3r)
 
-## Datasets
-- [ ] Fill out datasets.
+## Overview
 
-## Main Files
+Fisheye3R is a framework that adapts 3D feed-forward foundation reconstruction models to fisheye images.
 
-- [ ] Fill out main files.
+## Implementation
+
+Coming soon.
 
 ## Citation
 
@@ -40,13 +37,8 @@ Official implementation of
 @article{duan2026fisheye3r,
   title={Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses},
   author={Duan, Ruxiao and Hong, Erin and Zhao, Dongxu and Turner, Eric and Wong, Alex and Zhou, Yunwen},
-  jounal={arXiv preprint arXiv:2603.28896},
+  booktitle={European Conference on Computer Vision},
   year={2026},
-  eprint={2603.28896},
-  archivePrefix={arXiv},
-  primaryClass={cs.CV},
-  doi={10.48550/arXiv.2603.28896},
-  url={https://arxiv.org/abs/2603.28896}
+  organization={Springer}
 }
 ```
-
