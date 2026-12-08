@@ -1,0 +1,17 @@
+defaults:
+  - default
+
+criterion: >-
+  ConfAndExcludeTopNPercentPixelLoss(
+    FactoredGeometryRegr3DPlusNormalGMLoss(
+      ${loss.common_args},
+      compute_pairwise_relative_pose_loss=False,
+      normal_loss_weight=3.0,
+      gm_loss_weight=3.0,
+    ),
+    conf_alpha=0.2,
+    top_n_percent=5,
+    apply_to_real_data_only=True,
+    conf_loss_set_indices=[0],
+    exclude_loss_set_indices=[1, 2],
+  )

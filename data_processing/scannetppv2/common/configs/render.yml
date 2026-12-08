@@ -1,0 +1,9 @@
+data_root: <STORAGE>/data_raw/scannetppv2
+output_dir: <STORAGE>/data/scannetppv2
+render_iphone: False
+render_dslr: True
+splits: [nvs_sem_train, nvs_sem_val]
+scene_ids: [
+  "ab046f8faf",
+  "ab252b28c0",
+]

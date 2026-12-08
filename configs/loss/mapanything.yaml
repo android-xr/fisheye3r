@@ -1,0 +1,24 @@
+defaults:
+  - default
+
+criterion: >-
+  ExcludeTopNPercentPixelLoss(
+    FactoredGeometryScaleRegr3DPlusNormalGMLoss(
+      ${loss.common_args},
+      compute_absolute_pose_loss=True,
+      compute_pairwise_relative_pose_loss=True,
+      convert_predictions_to_view0_frame=False,
+      cam_frame_points_loss_weight=0.1,
+      depth_loss_weight=0.1,
+      ray_directions_loss_weight=0.1,
+      pose_quats_loss_weight=0.1,
+      pose_trans_loss_weight=0.1,
+      scale_loss_weight=0.1,
+      world_frame_points_loss_weight=1,
+      normal_loss_weight=0.3,
+      gm_loss_weight=0.3,
+    ),
+    top_n_percent=5,
+    apply_to_real_data_only=True,
+    loss_set_indices=[0, 1, 2],
+  ) + 0.03 * NonAmbiguousMaskLoss(BCELoss())

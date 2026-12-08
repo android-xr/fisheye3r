@@ -1,0 +1,2 @@
+root_data_dir: "${storage}/data"
+dataset_metadata_dir: "${storage}/data/metadata"

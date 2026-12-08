@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fisheye3r"
+version = "1.0.0"
+description = "Fisheye3R: Adapting Unified 3D Feed-Forward Foundation Models to Fisheye Lenses"
+readme = "README.md"
+authors = [{ name = "Ruxiao Duan", email = "ruxiao.duan@yale.edu" }]
+requires-python = ">=3.10.0"
+dependencies = [
+    "einops",
+    "evo",
+    "huggingface_hub",
+    "hydra-core",
+    "jaxtyping",
+    "matplotlib",
+    "natsort",
+    "numpy",
+    "omegaconf",
+    "open3d",
+    "opencv-python-headless==4.11.0.86",
+    "orjson",
+    "pandas",
+    "pillow",
+    "pillow-heif",
+    "plyfile",
+    "python-box",
+    "requests",
+    "rerun-sdk~=0.24.1",
+    "safetensors",
+    "scikit-learn",
+    "scipy",
+    "tensorboard",
+    "termcolor",
+    "timm",
+    "torchmetrics",
+    "tqdm",
+    "trimesh",
+    "uniception==0.1.7",
+]
+
+[project.optional-dependencies]
+dev = ["pre-commit", "pytest", "pytest-cov", "ruff"]
+colmap = [
+    "lightglue @ git+https://github.com/cvg/LightGlue.git",
+    "pycolmap==3.10.0",
+]
+
+# Setuptools configuration
+[tool.setuptools]
+# Disable automatic package discovery to avoid conflicts
+packages = ["datasets", "evaluation", "models", "train", "utils"]
+
+# Include package data
+[tool.setuptools.package-data]
+"*" = ["**/*"]
+
+# Ruff for linting
+[tool.ruff]
+lint.extend-select = ["I"]
+target-version = "py310"
+
+[tool.ruff.lint.isort]
+case-sensitive = false
+combine-as-imports = true
+detect-same-package = false
+order-by-type = false
+known-first-party = ["datasets", "evaluation", "models", "train", "utils", "uniception"]

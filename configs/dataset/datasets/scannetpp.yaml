@@ -1,0 +1,4 @@
+k: 0.035
+scale: (1.15, 1.85)
+shift: 15.0
+resolution_test: '[(518, 336)]'

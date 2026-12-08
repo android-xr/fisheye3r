@@ -1,0 +1,60 @@
+defaults:
+  - datasets@adt: adt
+  - datasets@kitti360: kitti360
+  - datasets@megadepth: megadepth
+  - datasets@scannetpp: scannetpp
+  - datasets@tav2_wb: tav2_wb
+
+num_workers: 12
+num_views: 16
+resolution_train: '[(518, 518), (518, 392), (518, 336), (518, 294), (518, 252), (518, 168)]'
+principal_point_centered: false
+
+common_args: >-
+  data_norm_type='${model.data_norm_type}',
+  root_data_dir='${root_data_dir}',
+  dataset_metadata_dir='${dataset_metadata_dir}',
+  num_views=${dataset.num_views},
+  covisibility_thres=0.25
+
+common_args_train: >-
+  ${dataset.common_args},
+  split='train',
+  resolution=${dataset.resolution_train},
+  aug_crop=16,
+  transform='colorjitter+grayscale+gaublur',
+  variable_num_views=True
+
+common_args_test: >-
+  ${dataset.common_args},
+  principal_point_centered=${dataset.principal_point_centered},
+  split='test',
+  seed=777,
+  transform='imgnorm',
+  variable_num_views=False
+
+train_datasets_perspective:
+  + 16_000 @ MegaDepthWAI(${dataset.common_args_train}, principal_point_centered=${dataset.principal_point_centered}, camera_model="PERSPECTIVE", camera_ratios=(0, 1, 0), k=${dataset.megadepth.k}, scale=${dataset.megadepth.scale}, shift=${dataset.megadepth.shift})
+  + 24_000 @ ScanNetPPWAI(${dataset.common_args_train}, principal_point_centered=${dataset.principal_point_centered}, camera_model="PERSPECTIVE", camera_ratios=(0, 1, 0), k=${dataset.scannetpp.k}, scale=${dataset.scannetpp.scale}, shift=${dataset.scannetpp.shift})
+  + 24_000 @ TartanAirV2WBWAI(${dataset.common_args_train}, principal_point_centered=${dataset.principal_point_centered}, camera_model="PERSPECTIVE", camera_ratios=(0, 1, 0), k=${dataset.tav2_wb.k}, scale=${dataset.tav2_wb.scale}, shift=${dataset.tav2_wb.shift})
+
+train_datasets_mixed:
+  + 6_000 @ MegaDepthWAI(${dataset.common_args_train}, principal_point_centered=${dataset.principal_point_centered}, camera_model="PERSPECTIVE", camera_ratios=(0, 1, 0), k=${dataset.megadepth.k}, scale=${dataset.megadepth.scale}, shift=${dataset.megadepth.shift})
+  + 6_000 @ TartanAirV2WBWAI(${dataset.common_args_train}, principal_point_centered=${dataset.principal_point_centered}, camera_model="PERSPECTIVE", camera_ratios=(0, 1, 0), k=${dataset.tav2_wb.k}, scale=${dataset.tav2_wb.scale}, shift=${dataset.tav2_wb.shift})
+  + 16_000 @ ScanNetPPWAI(${dataset.common_args_train}, camera_model="FISHEYE", camera_ratios=(0, 1, 0), principal_point_centered=True)
+  + 24_000 @ ASEWAI(${dataset.common_args_train}, camera_model="FISHEYE", camera_ratios=(0, 1, 0), principal_point_centered=True)
+  + 6_000 @ KITTI360WAI(${dataset.common_args_train}, camera_model="FISHEYE", camera_ratios=(0, 1, 0))
+  + 6_000 @ KITTI360WAI(${dataset.common_args_train}, camera_model="FISHEYE", camera_ratios=(1, 1, 0))
+
+train_datasets_by_mode:
+  self_supervised: ${dataset.train_datasets_perspective}
+  supervised: ${dataset.train_datasets_perspective}
+  supervised_plus: ${dataset.train_datasets_mixed}
+
+train_datasets: ${dataset.train_datasets_by_mode.${train.mode}}
+
+test_datasets:
+  + 16 @ ScanNetPPWAI(${dataset.common_args_test}, resolution=${dataset.scannetpp.resolution_test}, camera_model="FISHEYE", camera_ratios=(0, 1, 0))
+  + 16 @ ADTWAI(${dataset.common_args_test}, resolution=${dataset.adt.resolution_test}, camera_model="FISHEYE", camera_ratios=(0, 1, 0))
+  + 16 @ KITTI360WAI(${dataset.common_args_test}, resolution=${dataset.kitti360.resolution_test}, camera_model="FISHEYE", camera_ratios=(0, 1, 0))
+  + 16 @ KITTI360WAI(${dataset.common_args_test}, resolution=${dataset.kitti360.resolution_test}, camera_model="FISHEYE", camera_ratios=(1, 1, 0))
