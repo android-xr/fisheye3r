@@ -24,7 +24,7 @@ ECCV 2026
 
 ## Overview
 
-**Fisheye3R** adapts frozen feed-forward 3D foundation reconstruction models (e.g., VGGT, $\pi^3$, MapAnything) to wide field-of-view fisheye cameras by injecting lightweight learnable calibration tokens. It fully preserves the original model's performance on perspective inputs while extending them to fisheye images. Three adaptation schemes are supported: self-supervised (SSL), supervised with synthetic fisheye (SL), and supervised with mixed real and synthetic fisheye images (SL+).
+**Fisheye3R** adapts frozen feed-forward 3D foundation reconstruction models (e.g., VGGT, π³, MapAnything) to wide field-of-view fisheye cameras by injecting lightweight learnable calibration tokens. It fully preserves the original model's performance on perspective inputs while extending them to fisheye images. Three adaptation schemes are supported: self-supervised (SSL), supervised with synthetic fisheye (SL), and supervised with mixed real and synthetic fisheye images (SL+).
 
 ## Quick Start
 
@@ -83,10 +83,10 @@ The lightweight calibration tokens can be downloaded from the [release](https://
 | Backbone | Size | Download |
 |---|---|---|
 | **VGGT** | 13.0 MB | [`calibration_tokens_vggt.pth`](https://github.com/android-xr/fisheye3r/releases/download/v1.0.0/calibration_tokens_vggt.pth) |
-| **$\pi^3$** | 10.0 MB | [`calibration_tokens_pi3.pth`](https://github.com/android-xr/fisheye3r/releases/download/v1.0.0/calibration_tokens_pi3.pth) |
+| **π³** | 10.0 MB | [`calibration_tokens_pi3.pth`](https://github.com/android-xr/fisheye3r/releases/download/v1.0.0/calibration_tokens_pi3.pth) |
 | **MapAnything v1.1** | 7.5 MB | [`calibration_tokens_ma.pth`](https://github.com/android-xr/fisheye3r/releases/download/v1.0.0/calibration_tokens_ma.pth) |
 
-Download [VGGT](https://github.com/facebookresearch/vggt), [$\pi^3$](https://github.com/yyfz/Pi3), and [MapAnything](https://github.com/facebookresearch/map-anything) following their instructions and place their checkpoints as `${STORAGE}/model/{vggt,pi3,mapanything}.safetensors`.
+Download [VGGT](https://github.com/facebookresearch/vggt), [π³](https://github.com/yyfz/Pi3), and [MapAnything](https://github.com/facebookresearch/map-anything) following their instructions and place their checkpoints as `${STORAGE}/model/{vggt,pi3,mapanything}.safetensors`.
 
 ## Data Preparation
 
@@ -120,7 +120,7 @@ STORAGE=/path/to/storage bash scripts/adapt.sh vggt slp \
 
 ## Acknowledgments
 
-This codebase is built on top of [MapAnything](https://github.com/facebookresearch/map-anything). We also thank the authors of [VGGT](https://github.com/facebookresearch/vggt), [$\pi^3$](https://github.com/yyfz/Pi3) for their open-source models.
+This codebase is built on top of [MapAnything](https://github.com/facebookresearch/map-anything). We also thank the authors of [VGGT](https://github.com/facebookresearch/vggt), [π³](https://github.com/yyfz/Pi3) for their open-source models.
 
 ## Citation
 
